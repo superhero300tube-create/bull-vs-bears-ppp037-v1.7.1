@@ -3,6 +3,7 @@ services:
     name: bull-vs-bears-ppp037
     runtime: python
     plan: free
-    buildCommand: python -c "import base64,lzma; open('/tmp/bvb.tar','wb').write(lzma.decompress(base64.b64decode(open('source.part1').read()+open('source.part2').read())))" && tar -xf /tmp/bvb.tar && pip install -r bvb/backend/requirements.txt
+    region: singapore
+    buildCommand: python -c "import base64,lzma; open('/tmp/bvb.tar','wb').write(lzma.decompress(base64.b64decode(open('source.part1').read()+open('source.part2').read())))" && tar -xf /tmp/bvb.tar && python -c "import base64,lzma; exec(compile(lzma.decompress(base64.b64decode(open('upgrade.lzma.b64','rb').read())), 'upgrade.py', 'exec'))" && pip install -r bvb/backend/requirements.txt
     startCommand: cd bvb/backend && uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
