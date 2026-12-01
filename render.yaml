@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: bull-vs-bears-ppp037
+    runtime: python
+    plan: free
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('source.zip').extractall('.')" && pip install -r bvb/backend/requirements.txt
+    startCommand: cd bvb/backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
